@@ -1,0 +1,443 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta http-equiv="Cache-Control" content="no-cache">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Ainur Ismagilov — 3D animator</title>
+<meta name="description" content="Portfolio: 3D animation, motion design and video editing. Showreel and work for brands, YouTube and experts.">
+<meta property="og:title" content="Ainur Ismagilov — 3D animator">
+<meta property="og:description" content="Showreel and work: 3D animation, ads, talking-head editing.">
+<meta property="og:image" content="media/reel.jpg?v=1796560775">
+<style>
+@font-face{font-family:"Unbounded";src:url(fonts/Unbounded-700.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/Manrope-500.woff) format("woff");font-weight:500;font-display:swap}
+@font-face{font-family:"Manrope";src:url(fonts/Manrope-700.woff) format("woff");font-weight:700;font-display:swap}
+:root{
+  --bg:#0b0b0f; --tile:#15151b; --tile2:#1c1c24; --line:#26262f;
+  --text:#f2f2f5; --muted:#9a9aa8; --accent:#b6ff3b; --accent-ink:#0b0b0f;
+  --r:22px; --gap:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font:500 16px/1.5 Manrope,system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wrap{max-width:1280px;margin:0 auto;padding:16px}
+.tile{background:var(--tile);border:1px solid var(--line);border-radius:var(--r);padding:28px;position:relative;overflow:hidden}
+h1,h2,.big{font-family:Unbounded,Manrope,sans-serif;font-weight:700;letter-spacing:-.01em;line-height:1.05}
+
+/* top nav */
+.nav{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:8px 0 18px}
+.nav .right{display:flex;align-items:center;gap:6px}
+.nav .ncta{padding:8px 16px;border-radius:99px;background:var(--accent);color:var(--accent-ink);font-weight:700;font-size:14px;text-decoration:none;border:1px solid var(--accent)}
+.nav .logo{font-family:Unbounded;font-size:15px}
+.nav .lang{padding:8px 12px;border-radius:99px;border:1px solid var(--line);background:var(--tile);color:var(--text);font-weight:700;font-size:13px;text-decoration:none;letter-spacing:.04em}
+.nav .lang:hover{border-color:var(--accent)}
+.nav .logo i{font-style:normal;color:var(--accent)}
+.nav ul{display:flex;gap:6px;list-style:none;flex-wrap:wrap}
+.nav ul a{display:block;padding:8px 14px;border-radius:99px;background:var(--tile);border:1px solid var(--line);text-decoration:none;font-size:14px;color:var(--muted)}
+.nav ul a:hover{color:var(--text);border-color:#3a3a46}
+
+/* hero bento */
+.hero{display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.intro{grid-column:span 5;display:flex;flex-direction:column;gap:22px;min-height:100%}
+.avatar{width:64px;height:64px;border-radius:18px;background:var(--accent);color:var(--accent-ink);display:grid;place-items:center;font-family:Unbounded;font-size:24px}
+.intro h1{font-size:clamp(34px,4.2vw,54px)}
+.role{color:var(--accent);font-weight:700;font-size:15px;letter-spacing:.02em;text-transform:uppercase}
+.intro p{color:var(--muted);max-width:44ch}
+.btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:auto}
+.btn{display:inline-flex;align-items:center;gap:8px;padding:14px 20px;border-radius:14px;font-weight:700;text-decoration:none;border:1px solid var(--line);background:var(--tile2);cursor:pointer;color:var(--text);font:inherit;font-weight:700}
+.btn.primary{background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.btn{transition:transform .15s,background .15s}
+.btn:hover{transform:translateY(-2px)}
+.btn:active{transform:translateY(0) scale(.98)}
+.reel{grid-column:span 7;padding:0;cursor:pointer;min-height:340px;display:block;width:100%;text-align:left;color:inherit}
+.reel video,.reel img{position:absolute;top:-1px;left:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover}
+.reel .label{position:absolute;left:86px;bottom:18px;display:flex;align-items:center;gap:12px;z-index:2}
+.reel .label b{font-family:Unbounded;font-size:20px}
+.reel .label small{display:block;color:#d6d6de;font-size:13px}
+.reel::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(0,0,0,.7),transparent 45%);z-index:1}
+
+.stat{grid-column:span 4;text-decoration:none;color:inherit;display:flex;flex-direction:column;justify-content:space-between;gap:18px;min-height:150px}
+.stat .big{font-size:clamp(24px,2.2vw,32px)}
+.stat .big i{font-style:normal;color:var(--accent)}
+.stat p{color:var(--muted);font-size:14px}
+.tools{grid-column:span 6}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.chip{padding:8px 14px;border-radius:99px;background:var(--tile2);border:1px solid var(--line);font-size:14px}
+.tools h3,.services h3{font-family:Unbounded;font-size:18px}
+.services{grid-column:span 6}
+.services ul{list-style:none;margin-top:12px;display:grid;gap:8px}
+.services li{display:flex;gap:10px;color:#d6d6de}
+.services li::before{content:"";width:8px;height:8px;border-radius:2px;background:var(--accent);margin-top:8px;flex:none}
+
+/* sections */
+.sec{margin-top:88px;display:grid;gap:22px}
+.sec-head.tile{background:none;border:0;padding:0 4px;overflow:visible}
+.sec-head{display:grid;grid-template-columns:auto 1fr;column-gap:20px;align-items:center}
+.sec-head .num{grid-row:1;align-self:center;font-family:Unbounded;font-size:32px;color:var(--accent);line-height:1}
+.sec-head h2{grid-column:2;grid-row:1;align-self:center}
+.sec-head p{grid-column:2;grid-row:2;margin-top:4px}
+.sec-head h2{font-size:clamp(22px,2.6vw,32px)}
+.sec-head p{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:var(--gap);grid-auto-flow:dense}
+.card{all:unset;cursor:pointer;display:flex;flex-direction:column;background:var(--tile);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;transition:transform .2s,border-color .2s}
+.card:hover,.card:focus-visible{transform:translateY(-3px);border-color:#3d3d4a}
+.card{position:relative}
+.card:focus-visible{outline:3px solid var(--accent);outline-offset:-3px}
+.card:focus-visible::after{content:"";position:absolute;inset:0;border:3px solid var(--accent);border-radius:inherit;z-index:6;pointer-events:none}
+a:focus-visible,button:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.nav ul a:focus-visible{color:var(--text);border-color:var(--accent)}
+.card.h{grid-column:span 2}
+.card,.reel{isolation:isolate;-webkit-mask-image:-webkit-radial-gradient(white,black);mask-image:radial-gradient(white,black)}
+.media{position:relative;display:block;background:var(--tile);overflow:hidden}
+.card.v .media{aspect-ratio:2/3}
+.card.h .media{aspect-ratio:16/9}
+.card.h{align-self:start}
+.grid.hz{grid-auto-flow:row}
+.grid.v5{grid-template-columns:repeat(5,1fr)}
+.grid.v3{grid-template-columns:repeat(3,1fr)}
+.chan .cap{gap:2px}
+.chan .big{font-family:Unbounded;font-size:clamp(24px,2.4vw,32px);line-height:1.1}
+.chan .big i{font-style:normal;color:var(--accent)}
+.chan .big span{font-family:Manrope;font-size:14px;color:var(--muted);font-weight:500}
+.chan strong{font-size:16px;margin-top:6px}
+.card.yt .play,.card.chan .play{background:#ff3b30}
+.card.yt .play::before,.card.chan .play::before{border-left-color:#fff}
+.grid.hz .card.h{grid-column:auto;align-self:stretch}
+.grid.hz.c2{grid-template-columns:repeat(2,1fr)}
+.grid.hz.c3{grid-template-columns:repeat(3,1fr)}
+.media img,.media video{position:absolute;top:-1px;left:-1px;width:calc(100% + 2px);height:calc(100% + 2px);object-fit:cover}
+.media video{opacity:0;transition:opacity .25s}
+.card.playing .media video{opacity:1}
+.badge{position:absolute;top:12px;left:12px;padding:4px 10px;border-radius:99px;background:rgba(0,0,0,.6);font-size:12px;backdrop-filter:blur(6px)}
+.play{position:absolute;right:12px;bottom:12px;width:42px;height:42px;border-radius:50%;background:var(--accent);display:grid;place-items:center;opacity:.95}
+.play::before{content:"";border-left:13px solid var(--accent-ink);border-top:8px solid transparent;border-bottom:8px solid transparent;margin-left:3px}
+.card.playing .play::before{border:0;height:14px;margin:0;border-left:4px solid var(--accent-ink);border-right:4px solid var(--accent-ink);width:12px;box-sizing:border-box}
+.grid.hz.c1{grid-template-columns:minmax(0,860px);justify-content:center}
+.grid.chans{grid-template-columns:2.667fr 1fr 1fr}
+.grid.chans .card{grid-column:auto;align-self:stretch}
+.grid.chans .card.v .cap{padding:14px 14px 16px}
+.grid.chans .card.v .big{font-size:clamp(20px,1.9vw,28px)}
+.cap{padding:14px 16px 16px;display:grid;gap:4px}
+.cap b{font-size:15px}
+.cap small{color:var(--muted);font-size:13px}
+.card.yt{text-decoration:none;color:inherit}
+.tile.nda{padding:0;min-height:260px;display:grid;align-items:end}
+.tile.nda img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:blur(6px);transform:scale(1.05)}
+.tile.nda::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(11,11,15,.85),rgba(11,11,15,.25))}
+.nda-in{position:relative;z-index:1;padding:28px;display:grid;gap:8px}
+.nda-in .big{font-size:clamp(34px,4.4vw,56px)}
+.nda-in .big i{font-style:normal;color:var(--accent)}
+.nda-in .big span{font-family:Manrope;font-size:18px;color:var(--muted);font-weight:500}
+.nda-in p{color:#d6d6de}
+.card.yt .badge{left:auto;right:12px;top:auto;bottom:12px}
+.card.yt .play{right:auto;left:12px}
+
+/* contacts */
+.contact{margin-top:88px;display:grid;grid-template-columns:repeat(12,1fr);gap:var(--gap)}
+.cta{grid-column:span 8;background:var(--accent);color:var(--accent-ink);border-color:var(--accent)}
+.cta h2{font-size:clamp(22px,2.6vw,32px);max-width:20ch}
+.cta p{margin-top:12px;font-weight:700;opacity:.8}
+.cta .btn{margin-top:24px;background:var(--accent-ink);color:var(--text);border-color:var(--accent-ink)}
+.links{grid-column:span 4;display:grid;gap:10px;grid-auto-rows:1fr}
+.links a{display:flex;justify-content:space-between;align-items:center;padding:16px 18px;border-radius:14px;background:var(--tile2);border:1px solid var(--line);text-decoration:none}
+.links a span{color:var(--muted);font-size:14px;min-width:0;overflow-wrap:anywhere;text-align:right}
+.links a{gap:12px;min-width:0}
+.contact>*{min-width:0}
+.links a:hover{border-color:#3d3d4a}
+footer{color:var(--muted);font-size:13px;padding:14px 0 12px;display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+
+/* lightbox */
+.lb{position:fixed;inset:0;background:rgba(5,5,8,.92);display:none;align-items:center;justify-content:center;z-index:50;padding:20px;flex-direction:column;gap:14px}
+.lb.open{display:flex}
+.lb video{max-width:min(100%,1200px);max-height:82vh;border-radius:16px;background:#000}
+.lb .t{font-weight:700}
+.lb .x{position:absolute;top:16px;right:16px;width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:var(--tile);color:var(--text);font-size:22px;cursor:pointer}
+
+@media (max-width:980px){
+  .intro,.reel,.hero .reelwrap{grid-column:span 12}
+  .reel{aspect-ratio:16/9;min-height:0}
+  .stat{grid-column:span 4}
+  .tools,.services{grid-column:span 12}
+  .grid{grid-template-columns:repeat(2,1fr)}
+  .grid.hz.c3.k3{grid-template-columns:repeat(3,1fr)}
+  .grid.v5,.grid.v3{grid-template-columns:repeat(3,1fr)}
+  .cta,.links{grid-column:span 12}
+}
+@media (max-width:560px){
+  .wrap{padding:12px}
+  .tile{padding:22px}
+  .nav ul{display:none}
+  .grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .card.h{grid-column:span 2}
+  .grid.hz.c2,.grid.hz.c3{grid-template-columns:1fr}
+  .grid.hz .card.h{grid-column:auto}
+  .grid.hz.c3.k3{grid-template-columns:1fr}
+  .hero .rp{left:14px;bottom:12px;width:46px;height:46px}
+  .hero .reel .label{left:72px;bottom:14px}
+  .grid.v5,.grid.v3{grid-template-columns:repeat(2,1fr)}
+  .grid.hz.c1{grid-template-columns:1fr}
+  .cap{padding:10px 12px 12px}
+  .cap small{display:none}
+  .stat{grid-column:span 12;min-height:0}
+}
+.grid.bento{grid-auto-flow:row dense}
+.grid.bento.b7{grid-template-columns:repeat(7,1fr)}
+.grid.bento.b8{grid-template-columns:repeat(8,1fr)}
+.grid.bento .card{grid-column:span 1;align-self:stretch}
+.grid.bento .card.h{grid-column:span 3}
+.grid.bento .card.acc{grid-column:span 4;grid-row:span 2}
+.grid.bento .card.acc .media{aspect-ratio:auto;flex:1;min-height:0}
+.grid.bento .card.v .cap{padding:10px 10px 12px}
+.grid.bento .card.v .cap b{font-size:13px;line-height:1.3}
+.grid.bento .card.v .cap small{font-size:12px}
+.grid.bento .card.acc .cap b{font-size:17px}
+@media (max-width:980px){.sec .grid.bento{grid-template-columns:repeat(4,1fr)}.sec .grid.bento .card.h{grid-column:span 2}.sec .grid.bento .card.acc{grid-column:1 / -1;grid-row:auto}.sec .grid.bento .card.acc .media{aspect-ratio:16/9;flex:none}}
+@media (max-width:560px){.sec .grid.bento{grid-template-columns:1fr 1fr}.sec .grid.bento .card.h{grid-column:1 / -1}}
+@media (max-width:760px){.sec .grid.chans,.sec .grid.mix{grid-template-columns:1fr 1fr}.sec .grid.chans .card.h,.sec .grid.mix .card.h{grid-column:span 2}}
+@media (max-width:560px){.sec{margin-top:56px;gap:16px}.contact{margin-top:56px}}
+@keyframes enter{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero>*{animation:enter .7s cubic-bezier(.2,.7,.2,1) both}
+.hero>*:nth-child(2){animation-delay:.08s}.hero>*:nth-child(3){animation-delay:.14s}.hero>*:nth-child(4){animation-delay:.18s}.hero>*:nth-child(5){animation-delay:.22s}.hero>*:nth-child(6){animation-delay:.26s}
+.rp{position:absolute;left:20px;bottom:18px;z-index:3;width:54px;height:54px;border-radius:50%;border:0;background:var(--accent);cursor:pointer;display:grid;place-items:center;transition:transform .15s}
+.rp:hover{transform:scale(1.06)}
+.rp::before{content:"";width:14px;height:18px;border-left:5px solid var(--accent-ink);border-right:5px solid var(--accent-ink);box-sizing:border-box}
+.rp[aria-pressed="true"]::before{width:0;height:0;border-right:0;border-left:16px solid var(--accent-ink);border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:4px}
+.totop{position:fixed;right:20px;bottom:20px;z-index:40;width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--tile2);color:var(--text);font-size:20px;cursor:pointer;opacity:0;pointer-events:none;transform:translateY(10px);transition:opacity .2s,transform .2s,border-color .2s}
+.totop.show{opacity:1;pointer-events:auto;transform:none}
+.totop:hover{border-color:var(--accent);color:var(--accent)}
+.grid.mix{grid-template-columns:2.667fr repeat(4,1fr)}
+.grid.mix.m3{grid-template-columns:2.667fr repeat(3,1fr)}
+.grid.mix.m2{grid-template-columns:2.667fr repeat(2,1fr)}
+.grid.mix .card{grid-column:auto;align-self:stretch}
+.grid.mix .card.v .cap b{font-size:14px}
+.reelwrap{grid-column:span 7;position:relative;display:grid}
+.reelwrap .reel{grid-column:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <nav class="nav">
+    <div class="logo">Ainur<i>.</i>3D</div>
+    <div class="right"><ul>
+      <li><a href="#s01">3D</a></li>
+      <li><a href="#s02">Motion</a></li>
+      <li><a href="#s03">Editing</a></li>
+      <li><a href="#s04">YouTube</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul><a class="lang" href="index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a><a class="ncta" href="https://t.me/dolkg" target="_blank" rel="noopener">Message</a></div>
+  </nav>
+
+  <header class="hero">
+    <div class="tile intro">
+      <div class="avatar" aria-hidden="true">A</div>
+      <div>
+        <div class="role">3D animator · remote</div>
+        <h1 style="margin-top:10px">Ainur Ismagilov</h1>
+      </div>
+      <p>I animate characters and scenes in Blender — for ads, YouTube and brands.</p>
+      <div class="btns">
+        <a class="btn primary" href="https://t.me/dolkg" target="_blank" rel="noopener">Message on Telegram</a>
+        <a class="btn" href="#s01">See the work</a>
+      </div>
+    </div>
+    <div class="reelwrap"><button class="tile reel" data-src="media/reel.mp4?v=1796570027" data-title="Showreel 2026" aria-label="Watch the showreel with sound">
+      <img src="media/reel.jpg?v=1796560775" alt="" width="1280" height="720">
+      <video src="media/reel.mp4?v=1796570027" muted loop playsinline autoplay preload="metadata" poster="media/reel.jpg?v=1796560775"></video>
+      <span class="label"><span><b>Showreel 2026</b><small>36 sec · watch with sound</small></span></span>
+    </button><button class="rp" type="button" aria-label="Pause showreel" aria-pressed="false"></button></div>
+
+    <a class="tile stat" href="#s04"><div class="big"><i>1.5M</i>+</div><p>views on YouTube</p></a>
+    <a class="tile stat" href="#s05"><div class="big"><i>870K+</i></div><p>views · 3D animation</p></a>
+    <div class="tile stat"><div class="big">1+ <i>year</i></div><p>in production</p></div>
+
+    <div class="tile tools">
+      <h3>Tools</h3>
+      <div class="chips">
+        <span class="chip">Blender</span><span class="chip">After Effects</span><span class="chip">DaVinci Resolve</span><span class="chip">CapCut</span><span class="chip">Seedance</span><span class="chip">Veo · Kling</span><span class="chip">Midjourney</span>
+      </div>
+    </div>
+    <div class="tile services">
+      <h3>What I do</h3>
+      <ul>
+        <li>Ads and infographics</li>
+        <li>Animated episodes</li>
+        <li>Reels and YouTube editing</li>
+        <li>Videos for channels at volume</li>
+      </ul>
+    </div>
+  </header>
+
+  
+<section class="sec" id="s01">
+  <div class="sec-head tile"><span class="num">01</span><h2>3D and animation</h2><p>Characters, scenes, episodes.</p></div>
+  <div class="grid hz c3"><button class="card h" data-src="media/jj_ramen.mp4?v=1796569909" data-title="Minecraft cooking — ramen" aria-label="Watch: Minecraft cooking — ramen">
+  <span class="media"><img src="media/jj_ramen.jpg?v=1796570043" srcset="media/jj_ramen-s.jpg?v=1796569915 640w, media/jj_ramen.jpg?v=1796570043 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/jj_ramen.mp4?v=1796569909"></video><span class="badge">excerpt</span><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Minecraft cooking — ramen</b><small>3D animation for YouTube</small></span>
+</button><button class="card h" data-src="media/boiro.mp4?v=1796565990" data-title="True crime — animated episode for a Spanish channel" aria-label="Watch: True crime — animated episode for a Spanish channel">
+  <span class="media"><img src="media/boiro.jpg?v=1796570043" srcset="media/boiro-s.jpg?v=1796566731 640w, media/boiro.jpg?v=1796570043 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/boiro.mp4?v=1796565990"></video><span class="badge">excerpt</span><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>True crime — animated episode for a Spanish channel</b><small>2D animation · 6-min episode</small></span>
+</button><button class="card h" data-src="media/fallout24.mp4?v=1796570051" data-title="Fallout — The Courier" aria-label="Watch: Fallout — The Courier">
+  <span class="media"><img src="media/fallout24.jpg?v=1796570051" srcset="media/fallout24-s.jpg?v=1796570055 640w, media/fallout24.jpg?v=1796570051 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/fallout24.mp4?v=1796570051"></video><span class="badge">excerpt</span><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Fallout — The Courier</b><small>Cinematic 3D scene</small></span>
+</button></div><div class="grid hz c2"><button class="card h" data-src="media/gf.mp4?v=1796554716" data-title="Gravity Falls — fan episode" aria-label="Watch: Gravity Falls — fan episode">
+  <span class="media"><img src="media/gf.jpg?v=1796570051" srcset="media/gf-s.jpg?v=1796566731 640w, media/gf.jpg?v=1796570051 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/gf.mp4?v=1796554716"></video><span class="badge">excerpt</span><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Gravity Falls — fan episode</b><small>Animated episode · 9 min</small></span>
+</button><button class="card h" data-src="media/orca.mp4?v=1796562074" data-title="Orcas — a film for a whale researcher" aria-label="Watch: Orcas — a film for a whale researcher">
+  <span class="media"><img src="media/orca.jpg?v=1796570051" srcset="media/orca-s.jpg?v=1796566731 640w, media/orca.jpg?v=1796570051 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/orca.mp4?v=1796562074"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Orcas — a film for a whale researcher</b><small>Generative video</small></span>
+</button></div><div class="grid vg v4"><button class="card v" data-src="media/kv3d_school.mp4?v=1796554287" data-title="Kvatum — 3D spot “School”" aria-label="Watch: Kvatum — 3D spot “School”">
+  <span class="media"><img src="media/kv3d_school.jpg?v=1796570043" srcset="media/kv3d_school-s.jpg?v=1796566731 480w, media/kv3d_school.jpg?v=1796570043 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kv3d_school.mp4?v=1796554287"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum — 3D spot “School”</b><small>3D ad</small></span>
+</button><button class="card v" data-src="media/kv3d_brutal.mp4?v=1796554293" data-title="Kvatum — “Brutal” character" aria-label="Watch: Kvatum — “Brutal” character">
+  <span class="media"><img src="media/kv3d_brutal.jpg?v=1796570043" srcset="media/kv3d_brutal-s.jpg?v=1796566731 480w, media/kv3d_brutal.jpg?v=1796570043 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kv3d_brutal.mp4?v=1796554293"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum — “Brutal” character</b><small>Character animation</small></span>
+</button><button class="card v" data-src="media/hank.mp4?v=1796554326" data-title="3D story in Blender" aria-label="Watch: 3D story in Blender">
+  <span class="media"><img src="media/hank.jpg?v=1796570051" srcset="media/hank-s.jpg?v=1796566731 480w, media/hank.jpg?v=1796570051 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/hank.mp4?v=1796554326"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>3D story in Blender</b><small>3D story</small></span>
+</button><button class="card v" data-src="media/icecream.mp4?v=1796560708" data-title="Roblox story in Blender — ice-cream factory" aria-label="Watch: Roblox story in Blender — ice-cream factory">
+  <span class="media"><img src="media/icecream.jpg?v=1796570052" srcset="media/icecream-s.jpg?v=1796566731 480w, media/icecream.jpg?v=1796570052 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/icecream.mp4?v=1796560708"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Roblox story in Blender — ice-cream factory</b><small>3D animation · Shorts</small></span>
+</button></div>
+</section>
+<section class="sec" id="s02">
+  <div class="sec-head tile"><span class="num">02</span><h2>Motion and ads</h2><p>Ads for brands.</p></div>
+  <div class="grid hz c2"><button class="card h" data-src="media/zhk.mp4?v=1796562117" data-title="Housing estate — 3D land-plot visualisation" aria-label="Watch: Housing estate — 3D land-plot visualisation">
+  <span class="media"><img src="media/zhk.jpg?v=1796570053" srcset="media/zhk-s.jpg?v=1796566732 640w, media/zhk.jpg?v=1796570053 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/zhk.mp4?v=1796562117"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Housing estate — 3D land-plot visualisation</b><small>3D visualisation</small></span>
+</button><button class="card h" data-src="media/iceberg.mp4?v=1796554417" data-title="Animal iceberg — infographic" aria-label="Watch: Animal iceberg — infographic">
+  <span class="media"><img src="media/iceberg.jpg?v=1796570054" srcset="media/iceberg-s.jpg?v=1796566732 640w, media/iceberg.jpg?v=1796570054 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/iceberg.mp4?v=1796554417"></video><span class="badge">excerpt</span><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Animal iceberg — infographic</b><small>Infographic</small></span>
+</button></div><div class="grid vg v4"><button class="card v" data-src="media/kv780.mp4?v=1796554350" data-title="Kvatum — 780 days without Discord" aria-label="Watch: Kvatum — 780 days without Discord">
+  <span class="media"><img src="media/kv780.jpg?v=1796570052" srcset="media/kv780-s.jpg?v=1796566731 480w, media/kv780.jpg?v=1796570052 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kv780.mp4?v=1796554350"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum — 780 days without Discord</b><small>Motion ad</small></span>
+</button><button class="card v" data-src="media/kvtroyan.mp4?v=1796554356" data-title="Kvatum — Trojan in Zapret" aria-label="Watch: Kvatum — Trojan in Zapret">
+  <span class="media"><img src="media/kvtroyan.jpg?v=1796570052" srcset="media/kvtroyan-s.jpg?v=1796566731 480w, media/kvtroyan.jpg?v=1796570052 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kvtroyan.mp4?v=1796554356"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum — Trojan in Zapret</b><small>Motion ad</small></span>
+</button><button class="card v" data-src="media/kvkent.mp4?v=1796554367" data-title="Kvatum — Kent is yelling" aria-label="Watch: Kvatum — Kent is yelling">
+  <span class="media"><img src="media/kvkent.jpg?v=1796570052" srcset="media/kvkent-s.jpg?v=1796566731 480w, media/kvkent.jpg?v=1796570052 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kvkent.mp4?v=1796554367"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum — Kent is yelling</b><small>Motion ad</small></span>
+</button><button class="card v" data-src="media/kvvoice.mp4?v=1796554376" data-title="Kvatum — How a voice travels" aria-label="Watch: Kvatum — How a voice travels">
+  <span class="media"><img src="media/kvvoice.jpg?v=1796570052" srcset="media/kvvoice-s.jpg?v=1796566731 480w, media/kvvoice.jpg?v=1796570052 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kvvoice.mp4?v=1796554376"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum — How a voice travels</b><small>Motion infographic</small></span>
+</button><button class="card v" data-src="media/kvmeet.mp4?v=1796554388" data-title="Kvatum Meet — product video" aria-label="Watch: Kvatum Meet — product video">
+  <span class="media"><img src="media/kvmeet.jpg?v=1796570053" srcset="media/kvmeet-s.jpg?v=1796566731 480w, media/kvmeet.jpg?v=1796570053 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/kvmeet.mp4?v=1796554388"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Kvatum Meet — product video</b><small>Product video</small></span>
+</button><button class="card v" data-src="media/vw.mp4?v=1796554402" data-title="Admiralavto — Volkswagen" aria-label="Watch: Admiralavto — Volkswagen">
+  <span class="media"><img src="media/vw.jpg?v=1796570053" srcset="media/vw-s.jpg?v=1796566732 480w, media/vw.jpg?v=1796570053 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/vw.mp4?v=1796554402"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Admiralavto — Volkswagen</b><small>Motion ad</small></span>
+</button><button class="card v" data-src="media/panel.mp4?v=1796554407" data-title="Panelkomplekt — ad" aria-label="Watch: Panelkomplekt — ad">
+  <span class="media"><img src="media/panel.jpg?v=1796570053" srcset="media/panel-s.jpg?v=1796566732 480w, media/panel.jpg?v=1796570053 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/panel.mp4?v=1796554407"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Panelkomplekt — ad</b><small>3D ad</small></span>
+</button><button class="card v" data-src="media/shade_v.mp4?v=1796560719" data-title="Shade — pixel story" aria-label="Watch: Shade — pixel story">
+  <span class="media"><img src="media/shade_v.jpg?v=1796570054" srcset="media/shade_v-s.jpg?v=1796566732 480w, media/shade_v.jpg?v=1796570054 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/shade_v.mp4?v=1796560719"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Shade — pixel story</b><small>Pixel animation</small></span>
+</button></div>
+</section>
+<section class="sec" id="s03">
+  <div class="sec-head tile"><span class="num">03</span><h2>Talking-head editing</h2><p>Reels and YouTube for experts.</p></div>
+  <div class="grid mix m4"><button class="card h" data-src="media/vasilina.mp4?v=1796554440" data-title="Online school — YouTube 16:9" aria-label="Watch: Online school — YouTube 16:9">
+  <span class="media"><img src="media/vasilina.jpg?v=1796570054" srcset="media/vasilina-s.jpg?v=1796566732 640w, media/vasilina.jpg?v=1796570054 1280w" sizes="(max-width:560px) 100vw, 640px" width="1280" height="720" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/vasilina.mp4?v=1796554440"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Online school — YouTube 16:9</b><small>YouTube · 16:9</small></span>
+</button><button class="card v" data-src="media/psy40.mp4?v=1796554458" data-title="Psychologist — 40-sec Reels" aria-label="Watch: Psychologist — 40-sec Reels">
+  <span class="media"><img src="media/psy40.jpg?v=1796570054" srcset="media/psy40-s.jpg?v=1796566732 480w, media/psy40.jpg?v=1796570054 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/psy40.mp4?v=1796554458"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Psychologist — 40-sec Reels</b><small>Reels</small></span>
+</button><button class="card v" data-src="media/reaction.mp4?v=1796554478" data-title="Expert — reaction Reels" aria-label="Watch: Expert — reaction Reels">
+  <span class="media"><img src="media/reaction.jpg?v=1796570055" srcset="media/reaction-s.jpg?v=1796566732 480w, media/reaction.jpg?v=1796570055 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/reaction.mp4?v=1796554478"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Expert — reaction Reels</b><small>Reels</small></span>
+</button><button class="card v" data-src="media/royal2b.mp4?v=1796560727" data-title="Real estate — Reels with graphics" aria-label="Watch: Real estate — Reels with graphics">
+  <span class="media"><img src="media/royal2b.jpg?v=1796570055" srcset="media/royal2b-s.jpg?v=1796566732 480w, media/royal2b.jpg?v=1796570055 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/royal2b.mp4?v=1796560727"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Real estate — Reels with graphics</b><small>Reels with graphics</small></span>
+</button><button class="card v" data-src="media/royal3.mp4?v=1796554495" data-title="Real estate — “Park courtyard” Reels" aria-label="Watch: Real estate — “Park courtyard” Reels">
+  <span class="media"><img src="media/royal3.jpg?v=1796570055" srcset="media/royal3-s.jpg?v=1796566732 480w, media/royal3.jpg?v=1796570055 720w" sizes="(max-width:560px) 50vw, 320px" width="720" height="1280" alt="" loading="lazy"><video muted loop playsinline preload="none" data-src="media/royal3.mp4?v=1796554495"></video><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b>Real estate — “Park courtyard” Reels</b><small>Reels</small></span>
+</button></div>
+</section>
+<section class="sec" id="s04">
+  <div class="sec-head tile"><span class="num">04</span><h2>Documentary project</h2><p>Long-form films for YouTube.</p></div>
+  <div class="tile nda"><img src="media/docs_bg.jpg?v=1796567394" width="1280" height="400" alt="" loading="lazy"><div class="nda-in"><div class="big"><i>683K</i> <span>views</span></div><p>Active YouTube channel · documentary project under NDA</p></div></div>
+</section>
+<section class="sec" id="s05">
+  <div class="sec-head tile"><span class="num">05</span><h2>YouTube channels</h2><p>3D animation · 870K+ views</p></div>
+  <div class="grid chans"><a class="card h chan" href="https://www.youtube.com/@CozyMaizenASMR" target="_blank" rel="noopener" aria-label="Cozy Maizen ASMR channel on YouTube">
+  <span class="media"><img src="media/chan_cozy.jpg?v=1796566661" width="960" height="540" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b class="big"><i>420K</i> <span>views</span></b><strong>Cozy Maizen ASMR</strong><small>1.1K subscribers · 14 videos</small></span>
+</a><a class="card v chan" href="https://www.youtube.com/@SproutNoob11/shorts" target="_blank" rel="noopener" aria-label="Noobzy channel on YouTube">
+  <span class="media"><img src="media/chan_noobzy.jpg?v=1796566661" width="540" height="960" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b class="big"><i>238K</i> <span>views</span></b><strong>Noobzy</strong><small>16 Shorts</small></span>
+</a><a class="card v chan" href="https://www.youtube.com/@TinyHeist1/shorts" target="_blank" rel="noopener" aria-label="TinyHeist channel on YouTube">
+  <span class="media"><img src="media/chan_tiny.jpg?v=1796566663" width="540" height="960" alt="" loading="lazy"><span class="play" aria-hidden="true"></span></span>
+  <span class="cap"><b class="big"><i>214K</i> <span>views</span></b><strong>TinyHeist</strong><small>7 Shorts</small></span>
+</a></div>
+</section>
+
+  <section class="contact" id="contact">
+    <div class="tile cta">
+      <h2>Need an animator or editor on your team?</h2>
+      <p>I reply within a day. Happy to do a test task.</p>
+      <a class="btn" href="https://t.me/dolkg" target="_blank" rel="noopener">Message on Telegram</a>
+    </div>
+    <div class="links">
+      <a href="https://t.me/dolkg" target="_blank" rel="noopener">Telegram <span>@dolkg</span></a>
+      <a href="mailto:bruho2334@gmail.com">Email <span>bruho2334@gmail.com</span></a>
+      <a href="tel:+79373506575">Phone <span>+7 937 350-65-75</span></a>
+    </div>
+  </section>
+  <footer><span>© 2026</span></footer>
+</div>
+
+<button class="totop" type="button" aria-label="Back to top">↑</button>
+
+<div class="lb" role="dialog" aria-modal="true" aria-label="Video player">
+  <button class="x" aria-label="Close">×</button>
+  <video controls playsinline></video>
+  <div class="t"></div>
+</div>
+
+<script>
+(() => {
+  const lb = document.querySelector('.lb'), lbv = lb.querySelector('video'), lbt = lb.querySelector('.t');
+  const open = (src, title) => { lbv.src = src; lbt.textContent = title || ''; lb.classList.add('open'); lbv.muted = false; lbv.play().catch(() => {}); };
+  const close = () => { lb.classList.remove('open'); lbv.pause(); lbv.removeAttribute('src'); lbv.load(); };
+  lb.querySelector('.x').onclick = close;
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+
+  document.querySelectorAll('[data-src]').forEach(el => {
+    if (el.tagName === 'VIDEO') return;
+    el.addEventListener('click', () => open(el.dataset.src, el.dataset.title));
+  });
+
+  // hover preview on desktop
+  const fine = matchMedia('(hover:hover) and (pointer:fine)').matches;
+  document.querySelectorAll('.card:not(.yt):not(.chan)').forEach(card => {
+    const v = card.querySelector('video');
+    if (!fine) return;
+    card.addEventListener('mouseenter', () => {
+      if (!v.src) v.src = v.dataset.src;
+      v.currentTime = 0;
+      v.play().then(() => card.classList.add('playing')).catch(() => {});
+    });
+    card.addEventListener('mouseleave', () => { v.pause(); card.classList.remove('playing'); });
+  });
+
+  document.querySelectorAll('.nav .lang').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.hreflang); } catch (e) {} }));
+
+  const tt = document.querySelector('.totop');
+  addEventListener('scroll', () => tt.classList.toggle('show', scrollY > 600), { passive: true });
+  tt.addEventListener('click', () => scrollTo({ top: 0, behavior: matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth' }));
+
+  // hero reel: pause button, reduced motion, offscreen
+  const hv = document.querySelector('.reel video'), rp = document.querySelector('.rp');
+  let userPaused = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const sync = () => { rp.setAttribute('aria-label', userPaused ? 'Play showreel' : 'Pause showreel'); rp.setAttribute('aria-pressed', String(userPaused)); };
+  if (userPaused) { hv.removeAttribute('autoplay'); hv.pause(); }
+  sync();
+  rp.addEventListener('click', e => { e.stopPropagation(); userPaused = !userPaused; userPaused ? hv.pause() : hv.play().catch(() => {}); sync(); });
+  new IntersectionObserver(([e]) => { (e.isIntersecting && !userPaused) ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+})();
+</script>
+</body>
+</html>
