@@ -39,7 +39,7 @@ L = {
   stats=[(num("1,5", "млн"), "просмотров на YouTube", "channels"),
          (num("870", "тыс."), "просмотров 3D-анимации на трёх каналах", "channels"),
          (num("683", "тыс."), "просмотров документального проекта", "docs")],
-  clients_h="Делал ролики для", clients=["Кватум", "Адмиралавто", "Панелькомплект", "онлайн-школы", "психологов и экспертов", "агентства недвижимости"],
+  clients_h="Клиенты и заказчики", clients=["Кватум", "Адмиралавто", "Панелькомплект", "Онлайн-школа", "Психологи и эксперты", "Агентство недвижимости"],
   works_n=lambda n: f"{n} {'работ' if n % 10 in (5,6,7,8,9,0) or 11 <= n % 100 <= 14 else ('работа' if n % 10 == 1 else 'работы')}",
   frag="фрагмент", watch="Смотреть",
   docs_h="Документальный проект", docs_lead="Длинные фильмы для YouTube.",
@@ -71,7 +71,7 @@ L = {
   stats=[(num("1.5", "M"), "views on YouTube", "channels"),
          (num("870", "K"), "views of 3D animation on three channels", "channels"),
          (num("683", "K"), "views of a documentary project", "docs")],
-  clients_h="Made videos for", clients=["Kvatum", "Admiralavto", "Panelkomplekt", "an online school", "psychologists and experts", "a real-estate agency"],
+  clients_h="Clients", clients=["Kvatum", "Admiralavto", "Panelkomplekt", "Online school", "Psychologists & experts", "Real-estate agency"],
   works_n=lambda n: f"{n} works",
   frag="excerpt", watch="Watch",
   docs_h="Documentary project", docs_lead="Long-form films for YouTube.",
@@ -113,6 +113,11 @@ def card(i, t):
 def row(kind, ids, t):
     if kind == "feat":
         return (f'<div class="row feat">{card(ids[0], t)}<div class="side">{card(ids[1], t)}{card(ids[2], t)}</div></div>')
+    if kind == "rail":
+        return (f'<div class="rail"><div class="track">' + "".join(card(i, t) for i in ids) +
+                f'</div><div class="rail-ui"><span class="bar"><i></i></span>'
+                f'<button class="ra prev" type="button" aria-label="{t["prev"]}">‹</button>'
+                f'<button class="ra next" type="button" aria-label="{t["next"]}">›</button></div></div>')
     return f'<div class="row {kind}">' + "".join(card(i, t) for i in ids) + "</div>"
 
 def sec_head(n, title, lead, count):
@@ -166,27 +171,36 @@ def page(t):
 <style>{CSS}</style>
 </head>
 <body>
+<div class="cur" aria-hidden="true">{t["watch"]}</div>
 <a class="skip" href="#edit">{t["see"]}</a>
 <nav class="nav"><div class="wrap navin">
   <a class="logo" href="#top">{"Айнур" if ru else "Ainur"}<i>.</i>3D</a>
   <ul>{nav}</ul>
   <div class="right"><a class="lang" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}" aria-label="{t["other_label"]}">{t["other_btn"]}</a><a class="ncta" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["write"]}</a></div>
 </div></nav>
-<div class="wrap" id="top">
-  <header class="hero">
-    <div class="hero-top">
-      <div class="e1"><div class="avail"><span></span>{t["avail"]}</div><div class="role">{t["role"]}</div><h1>{t["name"]}</h1></div>
-      <div class="hero-side e2"><p>{t["lead"]}</p>
-        <div class="btns"><a class="btn primary" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a><a class="btn" href="#edit">{t["see"]}</a></div></div>
-    </div>
-    <div class="reelwrap e3"><button class="reel" type="button" data-src="{v("reel.mp4")}" data-title="{t["reel"]}" data-note="{t["reel_sub"]}" aria-label="{t["reel_aria"]}">
+<header class="hero" id="top">
+  <div class="stage e3">
+    <button class="reel" type="button" data-src="{v("reel.mp4")}" data-title="{t["reel"]}" data-note="{t["reel_sub"]}" aria-label="{t["reel_aria"]}" tabindex="-1">
       <img src="{v("reel.jpg")}" alt="" width="1280" height="720">
       <video src="{v("reel.mp4")}#t=2" muted playsinline autoplay preload="metadata"></video>
-      <span class="label"><span class="pl" aria-hidden="true"></span><span><b>{t["reel"]}</b><small>{t["reel_sub"]}</small></span></span>
-    </button><button class="rp" type="button" aria-label="{t["pause"]}" aria-pressed="false"></button></div>
+    </button>
+    <div class="stage-copy">
+      <div class="e1"><div class="avail"><span></span>{t["avail"]}</div><div class="role">{t["role"]}</div><h1>{t["name"]}</h1></div>
+      <div class="e2"><p>{t["lead"]}</p>
+        <div class="btns"><a class="btn primary" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a><a class="btn glass" href="#edit">{t["see"]}</a></div></div>
+    </div>
+    <div class="stage-ui">
+      <button class="reel-open" type="button" aria-label="{t["reel_aria"]}"><span class="pl" aria-hidden="true"></span><span><b>{t["reel"]}</b><small>{t["reel_sub"]}</small></span></button>
+      <button class="rp" type="button" aria-label="{t["pause"]}" aria-pressed="false"></button>
+    </div>
+  </div>
+  <div class="wrap">
     <div class="stats e4">{stats}</div>
-    <div class="clients e4"><span>{t["clients_h"]}</span><ul>{clients}</ul></div>
-  </header>
+  </div>
+  <div class="wrap"><div class="mq-h e4">{t["clients_h"]}</div></div>
+  <div class="marquee e4" aria-label="{t["clients_h"]}"><div class="mq"><ul>{clients}{clients}</ul><ul aria-hidden="true">{clients}{clients}</ul></div></div>
+</header>
+<div class="wrap">
   {"".join(secs)}
   {docs}
   {chans}

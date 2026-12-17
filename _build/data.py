@@ -34,18 +34,17 @@ SECTIONS = [
  ("edit", "Монтаж говорящей головы", "Talking-head editing",
   "Reels и YouTube для экспертов: темп, субтитры, графика поверх кадра.",
   "Reels and YouTube for experts: pace, captions, graphics over the shot.",
-  [("mix", ["vasilina", "psy40", "reaction", "royal2b", "royal3"])]),
+  [("rail", ["vasilina", "psy40", "reaction", "royal2b", "royal3"])]),
  ("anim", "3D и анимация", "3D & animation",
   "Персонажи, сцены и эпизоды в Blender.",
   "Characters, scenes and episodes in Blender.",
   [("feat", ["fallout24", "jj_ramen", "boiro"]), ("h2", ["gf", "orca"]),
-   ("v4", ["kv3d_school", "kv3d_brutal", "hank", "icecream"])]),
+   ("rail", ["kv3d_school", "kv3d_brutal", "hank", "icecream"])]),
  ("ads", "Моушн и реклама", "Motion & ads",
   "Реклама и инфографика для брендов.",
   "Ads and infographics for brands.",
   [("h2", ["zhk", "iceberg"]),
-   ("v4", ["kv780", "kvtroyan", "kvkent", "kvvoice"]),
-   ("v4", ["kvmeet", "vw", "panel", "shade_v"])]),
+   ("rail", ["kv780", "kvtroyan", "kvkent", "kvvoice", "kvmeet", "vw", "panel", "shade_v"])]),
 ]
 
 CHANNELS = [
