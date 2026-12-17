@@ -175,6 +175,9 @@ def page(t):
 <meta property="og:description" content="{t["desc"]}">
 <meta property="og:image" content="https://ainur3d.github.io/{v("reel.jpg")}">
 <meta name="theme-color" content="#0a0a0c">
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="alternate" hreflang="{t["other_lang"]}" href="{t["other"]}">
 <link rel="preload" href="fonts/Unbounded-700.woff" as="font" type="font/woff" crossorigin>
 {redirect}
