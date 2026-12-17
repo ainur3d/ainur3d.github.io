@@ -63,17 +63,11 @@
     els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
   }
 
-  // hero reel: pause button, reduced motion, offscreen
-  const hv = document.querySelector('.reel video'), rp = document.querySelector('.rp');
-  document.querySelector('.reel-open').addEventListener('click', () => document.querySelector('.stage .reel').click());
-  // muted preview skips the name title cards at the start and end of the reel
-  const IN = 2.0, OUT = 31.8;
-  hv.addEventListener('timeupdate', () => { if (hv.currentTime >= OUT || hv.currentTime < IN - .3) hv.currentTime = IN; });
-  hv.addEventListener('ended', () => { hv.currentTime = IN; hv.play().catch(() => {}); });
-  let paused = reduce;
-  const sync = () => { rp.setAttribute('aria-label', paused ? '__PLAY__' : '__PAUSE__'); rp.setAttribute('aria-pressed', String(paused)); };
-  if (paused) { hv.removeAttribute('autoplay'); hv.pause(); }
-  sync();
-  rp.addEventListener('click', e => { e.stopPropagation(); paused = !paused; paused ? hv.pause() : hv.play().catch(() => {}); sync(); });
-  new IntersectionObserver(([e]) => { (e.isIntersecting && !paused) ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+  // hero reel: muted preview loops the work and skips the name card at the end; pauses offscreen
+  const hv = document.querySelector('.stage .reel video');
+  const OUT = 29.8;
+  hv.addEventListener('timeupdate', () => { if (hv.currentTime >= OUT) hv.currentTime = 0; });
+  hv.addEventListener('ended', () => { hv.currentTime = 0; hv.play().catch(() => {}); });
+  if (reduce) { hv.removeAttribute('autoplay'); hv.pause(); }
+  new IntersectionObserver(([e]) => { (e.isIntersecting && !reduce) ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
 })();

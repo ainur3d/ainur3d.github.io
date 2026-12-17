@@ -34,12 +34,12 @@ L = {
   write="Написать", role="Айнур Исмагилов · удалённо", name="Монтаж и<br><span class=nw>3D-анимация</span>",
   lead="Монтирую Reels и YouTube для экспертов, анимирую персонажей и сцены в Blender — для брендов и YouTube-каналов.",
   tg="Написать в Telegram", see="Смотреть работы",
-  reel="Шоурил 2026", reel_sub="36 сек · смотреть со звуком", reel_aria="Смотреть шоурил со звуком",
+  reel="Шоурил 2026", reel_sub="", reel_aria="Смотреть шоурил со звуком",
   pause="Пауза шоурила", playr="Запустить шоурил",
   stats=[(num("1,5", "млн"), "просмотров на YouTube", "channels"),
          (num("870", "тыс."), "просмотров 3D-анимации на трёх каналах", "channels"),
          (num("683", "тыс."), "просмотров документального проекта", "docs")],
-  clients_h="Клиенты и заказчики", clients=["Кватум", "Адмиралавто", "Панелькомплект", "Онлайн-школа", "Психологи и эксперты", "Агентство недвижимости"],
+  clients_h="Клиенты и заказчики", clients=["Голосовой мессенджер", "Автосалон", "Производитель сэндвич-панелей", "Онлайн-школа", "Психологи и эксперты", "Агентство недвижимости"],
   works_n=lambda n: f"{n} {'работ' if n % 10 in (5,6,7,8,9,0) or 11 <= n % 100 <= 14 else ('работа' if n % 10 == 1 else 'работы')}",
   frag="фрагмент", watch="Смотреть",
   docs_h="Документальный проект", docs_lead="Длинные фильмы для YouTube.",
@@ -66,12 +66,12 @@ L = {
   write="Contact", role="Ainur Ismagilov · remote", name="Video editing<br>&amp; 3D animation",
   lead="I edit Reels and YouTube for experts and animate characters and scenes in Blender — for brands and YouTube channels.",
   tg="Message on Telegram", see="See the work",
-  reel="Showreel 2026", reel_sub="36 sec · watch with sound", reel_aria="Watch the showreel with sound",
+  reel="Showreel 2026", reel_sub="", reel_aria="Watch the showreel with sound",
   pause="Pause showreel", playr="Play showreel",
   stats=[(num("1.5", "M"), "views on YouTube", "channels"),
          (num("870", "K"), "views of 3D animation on three channels", "channels"),
          (num("683", "K"), "views of a documentary project", "docs")],
-  clients_h="Clients", clients=["Kvatum", "Admiralavto", "Panelkomplekt", "Online school", "Psychologists & experts", "Real-estate agency"],
+  clients_h="Clients", clients=["Voice messenger", "Car dealership", "Sandwich-panel maker", "Online school", "Psychologists & experts", "Real-estate agency"],
   works_n=lambda n: f"{n} works",
   frag="excerpt", watch="Watch",
   docs_h="Documentary project", docs_lead="Long-form films for YouTube.",
@@ -173,7 +173,7 @@ def page(t):
 <body>
 <a class="skip" href="#edit">{t["see"]}</a>
 <nav class="nav"><div class="wrap navin">
-  <a class="logo" href="#top">{"Айнур" if ru else "Ainur"}<i>.</i>3D</a>
+  <a class="logo" href="#top">{"Исмагилов Айнур" if ru else "Ainur Ismagilov"}</a>
   <ul>{nav}</ul>
   <div class="right"><a class="lang" href="{t["other"]}" hreflang="{t["other_lang"]}" lang="{t["other_lang"]}" aria-label="{t["other_label"]}">{t["other_btn"]}</a><a class="ncta" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["write"]}</a></div>
 </div></nav>
@@ -181,16 +181,12 @@ def page(t):
   <div class="stage e3">
     <button class="reel" type="button" data-src="{v("reel.mp4")}" data-title="{t["reel"]}" data-note="{t["reel_sub"]}" aria-label="{t["reel_aria"]}" tabindex="-1">
       <img src="{v("reel.jpg")}" alt="" width="1280" height="720">
-      <video src="{v("reel.mp4")}#t=2" muted playsinline autoplay preload="metadata"></video>
+      <video src="{v("reel.mp4")}" muted playsinline autoplay preload="metadata"></video>
     </button>
     <div class="stage-copy">
-      <div class="e1"><div class="avail"><span></span>{t["avail"]}</div><div class="role">{t["role"]}</div><h1>{t["name"]}</h1></div>
+      <div class="e1"><div class="avail"><span></span>{t["avail"]}</div><h1>{t["name"]}</h1></div>
       <div class="e2"><p>{t["lead"]}</p>
         <div class="btns"><a class="btn primary" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a><a class="btn glass" href="#edit">{t["see"]}</a></div></div>
-    </div>
-    <div class="stage-ui">
-      <button class="reel-open" type="button" aria-label="{t["reel_aria"]}"><span class="pl" aria-hidden="true"></span><span><b>{t["reel"]}</b><small>{t["reel_sub"]}</small></span></button>
-      <button class="rp" type="button" aria-label="{t["pause"]}" aria-pressed="false"></button>
     </div>
   </div>
   <div class="wrap">
