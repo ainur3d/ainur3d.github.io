@@ -30,7 +30,7 @@ L = {
   lang="ru", file="index.html", other="en.html", other_lang="en", other_btn="EN", other_label="English version",
   title="Айнур Исмагилов — монтаж и 3D-анимация",
   desc="Портфолио: монтаж говорящей головы, 3D-анимация в Blender и моушн-реклама. Шоурил и работы для экспертов, брендов и YouTube.",
-  nav=[("edit", "Монтаж"), ("anim", "3D"), ("ads", "Реклама"), ("channels", "YouTube"), ("about", "Обо мне"), ("contact", "Контакты")],
+  nav=[("edit", "Монтаж"), ("anim", "3D"), ("ads", "Motion"), ("channels", "YouTube"), ("about", "Обо мне")],
   write="Написать", role="Айнур Исмагилов · удалённо", name="Монтаж и<br><span class=nw>3D-анимация</span>",
   lead="Монтирую Reels и YouTube для экспертов, анимирую персонажей и сцены в Blender — для брендов и YouTube-каналов.",
   tg="Написать в Telegram", see="Смотреть работы",
@@ -67,7 +67,7 @@ L = {
   lang="en", file="en.html", other="index.html", other_lang="ru", other_btn="RU", other_label="Русская версия",
   title="Ainur Ismagilov — video editing & 3D animation",
   desc="Portfolio: talking-head editing, 3D animation in Blender and motion ads. Showreel and work for experts, brands and YouTube.",
-  nav=[("edit", "Editing"), ("anim", "3D"), ("ads", "Ads"), ("channels", "YouTube"), ("about", "About"), ("contact", "Contact")],
+  nav=[("edit", "Editing"), ("anim", "3D"), ("ads", "Motion"), ("channels", "YouTube"), ("about", "About")],
   write="Contact", role="Ainur Ismagilov · remote", name="Video editing<br>&amp; 3D animation",
   lead="I edit Reels and YouTube for experts and animate characters and scenes in Blender — for brands and YouTube channels.",
   tg="Message on Telegram", see="See the work",
@@ -211,10 +211,10 @@ def page(t):
   {chans}
   <section class="sec about2" id="about">{sec_head(n+3, t["about_h"], "", "")}
     <div class="ab"><p class="ab-big">{t["about_big"]}</p><div class="ab-txt">{"".join(f"<p>{x}</p>" for x in t["about_p"])}<p class="ab-tools">{t["about_tools"]}</p></div></div>
-  </section>
-  <section class="contact" id="contact">
+    <div class="contact">
     <div class="cta"><h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a></div>
     <div class="links">{links}</div>
+    </div>
   </section>
   <footer><span>© 2026</span><small>{t["foot"]}</small></footer>
 </div>

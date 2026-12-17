@@ -52,6 +52,7 @@
   const spy = () => {
     let id = null;
     for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .45) id = s.dataset.nav || s.id;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = secs[secs.length - 1].id;
     links.forEach((a, k) => a.classList.toggle('on', k === id));
   };
   addEventListener('scroll', spy, { passive: true }); spy();

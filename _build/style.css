@@ -346,3 +346,6 @@ html,body{overflow-x:clip}
 .ab-txt{display:grid;gap:16px;color:var(--soft);font-size:17px;max-width:52ch}
 .ab-tools{color:var(--muted);font-size:14px;padding-top:16px;border-top:1px solid var(--line)}
 @media (max-width:900px){.ab{grid-template-columns:1fr;gap:24px}}
+.about2 .contact{margin-top:56px}
+.logo{font-size:20px}
+@media (max-width:600px){.logo{font-size:16px}.about2 .contact{margin-top:36px}}

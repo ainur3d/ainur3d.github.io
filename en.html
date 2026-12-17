@@ -373,13 +373,16 @@ html,body{overflow-x:clip}
 .ab-txt{display:grid;gap:16px;color:var(--soft);font-size:17px;max-width:52ch}
 .ab-tools{color:var(--muted);font-size:14px;padding-top:16px;border-top:1px solid var(--line)}
 @media (max-width:900px){.ab{grid-template-columns:1fr;gap:24px}}
+.about2 .contact{margin-top:56px}
+.logo{font-size:20px}
+@media (max-width:600px){.logo{font-size:16px}.about2 .contact{margin-top:36px}}
 </style>
 </head>
 <body>
 <a class="skip" href="#edit">See the work</a>
 <nav class="nav"><div class="wrap navin">
   <a class="logo" href="#top">Ainur Ismagilov</a>
-  <ul><li><a href="#edit">Editing</a></li><li><a href="#anim">3D</a></li><li><a href="#ads">Ads</a></li><li><a href="#channels">YouTube</a></li><li><a href="#about">About</a></li><li><a href="#contact">Contact</a></li></ul>
+  <ul><li><a href="#edit">Editing</a></li><li><a href="#anim">3D</a></li><li><a href="#ads">Motion</a></li><li><a href="#channels">YouTube</a></li><li><a href="#about">About</a></li></ul>
   <div class="right"><a class="lang" href="index.html" hreflang="ru" lang="ru" aria-label="Русская версия">RU</a><a class="ncta" href="https://t.me/dolkg" target="_blank" rel="noopener">Contact</a></div>
 </div></nav>
 <header class="hero" id="top">
@@ -406,10 +409,10 @@ html,body{overflow-x:clip}
   <section class="sec" id="channels"><div class="sh"><span class="no">05</span><h2>YouTube channels</h2></div><div class="row chans"><a class="card h chan" href="https://www.youtube.com/@CozyMaizenASMR" target="_blank" rel="noopener" aria-label="Cozy Maizen ASMR channel on YouTube"><span class="media"><img src="media/chan_cozy.jpg?v=1796566661" width="960" height="540" alt="" loading="lazy"><span class="yt" aria-hidden="true"></span></span><span class="cap"><span class="big"><span class="n"><i>420</i>K</span> <small>views</small></span><b>Cozy Maizen ASMR</b><small>1.1K subscribers · 14 videos</small></span></a><a class="card v chan" href="https://www.youtube.com/@SproutNoob11/shorts" target="_blank" rel="noopener" aria-label="Noobzy channel on YouTube"><span class="media"><img src="media/chan_noobzy.jpg?v=1796566661" width="540" height="960" alt="" loading="lazy"><span class="yt" aria-hidden="true"></span></span><span class="cap"><span class="big"><span class="n"><i>238</i>K</span> <small>views</small></span><b>Noobzy</b><small>16 Shorts</small></span></a><a class="card v chan" href="https://www.youtube.com/@TinyHeist1/shorts" target="_blank" rel="noopener" aria-label="TinyHeist channel on YouTube"><span class="media"><img src="media/chan_tiny.jpg?v=1796566663" width="540" height="960" alt="" loading="lazy"><span class="yt" aria-hidden="true"></span></span><span class="cap"><span class="big"><span class="n"><i>214</i>K</span> <small>views</small></span><b>TinyHeist</b><small>7 Shorts</small></span></a></div></section>
   <section class="sec about2" id="about"><div class="sh"><span class="no">06</span><h2>About</h2></div>
     <div class="ab"><p class="ab-big">I make videos end to end — from storyboard to edit and sound.</p><div class="ab-txt"><p>I’m 24 and based in Ufa. For over a year I’ve been editing Reels and YouTube for experts and making 3D animation for brands and YouTube channels.</p><p>Before that I spent two years as a developer at Rosneft, so I pick up new tools fast and stay calm about revisions.</p><p class="ab-tools">Blender · After Effects · DaVinci Resolve · CapCut</p></div></div>
-  </section>
-  <section class="contact" id="contact">
+    <div class="contact">
     <div class="cta"><h2>Need a video editor or 3D animator?</h2><p>I reply within a day. Happy to do a test task.</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">Message on Telegram</a></div>
     <div class="links"><a href="https://t.me/dolkg" target=_blank rel=noopener>Telegram<span>@dolkg</span></a><a href="https://www.behance.net/sab39" target=_blank rel=noopener>Behance<span>5 projects</span></a><a href="mailto:bruho2334@gmail.com">Email<span>bruho2334@gmail.com</span></a><a href="tel:+79373506575">Phone<span>+7 937 350-65-75</span></a></div>
+    </div>
   </section>
   <footer><span>© 2026</span><small>This site uses Yandex Metrica and cookies for visit statistics</small></footer>
 </div>
@@ -474,6 +477,7 @@ html,body{overflow-x:clip}
   const spy = () => {
     let id = null;
     for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .45) id = s.dataset.nav || s.id;
+    if (innerHeight + scrollY >= document.documentElement.scrollHeight - 4) id = secs[secs.length - 1].id;
     links.forEach((a, k) => a.classList.toggle('on', k === id));
   };
   addEventListener('scroll', spy, { passive: true }); spy();
