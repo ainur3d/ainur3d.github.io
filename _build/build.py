@@ -31,7 +31,7 @@ L = {
   title="Айнур Исмагилов — монтаж и 3D-анимация",
   desc="Портфолио: монтаж говорящей головы, 3D-анимация в Blender и моушн-реклама. Шоурил и работы для экспертов, брендов и YouTube.",
   nav=[("edit", "Монтаж"), ("anim", "3D"), ("ads", "Реклама"), ("channels", "YouTube"), ("contact", "Контакты")],
-  write="Написать", role="Монтаж · 3D-анимация · Моушн", name="Айнур<br>Исмагилов",
+  write="Написать", role="Айнур Исмагилов · удалённо", name="Монтаж и<br><span class=nw>3D-анимация</span>",
   lead="Монтирую Reels и YouTube для экспертов, анимирую персонажей и сцены в Blender — для брендов и YouTube-каналов.",
   tg="Написать в Telegram", see="Смотреть работы",
   reel="Шоурил 2026", reel_sub="36 сек · смотреть со звуком", reel_aria="Смотреть шоурил со звуком",
@@ -63,7 +63,7 @@ L = {
   title="Ainur Ismagilov — video editing & 3D animation",
   desc="Portfolio: talking-head editing, 3D animation in Blender and motion ads. Showreel and work for experts, brands and YouTube.",
   nav=[("edit", "Editing"), ("anim", "3D"), ("ads", "Ads"), ("channels", "YouTube"), ("contact", "Contact")],
-  write="Contact", role="Editing · 3D animation · Motion", name="Ainur<br>Ismagilov",
+  write="Contact", role="Ainur Ismagilov · remote", name="Video editing<br>&amp; 3D animation",
   lead="I edit Reels and YouTube for experts and animate characters and scenes in Blender — for brands and YouTube channels.",
   tg="Message on Telegram", see="See the work",
   reel="Showreel 2026", reel_sub="36 sec · watch with sound", reel_aria="Watch the showreel with sound",
@@ -181,7 +181,7 @@ def page(t):
     </div>
     <div class="reelwrap e3"><button class="reel" type="button" data-src="{v("reel.mp4")}" data-title="{t["reel"]}" data-note="{t["reel_sub"]}" aria-label="{t["reel_aria"]}">
       <img src="{v("reel.jpg")}" alt="" width="1280" height="720">
-      <video src="{v("reel.mp4")}" muted loop playsinline autoplay preload="metadata"></video>
+      <video src="{v("reel.mp4")}#t=2" muted playsinline autoplay preload="metadata"></video>
       <span class="label"><span class="pl" aria-hidden="true"></span><span><b>{t["reel"]}</b><small>{t["reel_sub"]}</small></span></span>
     </button><button class="rp" type="button" aria-label="{t["pause"]}" aria-pressed="false"></button></div>
     <div class="stats e4">{stats}</div>
@@ -198,7 +198,7 @@ def page(t):
     <div class="cta"><h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a></div>
     <div class="links">{links}</div>
   </section>
-  <footer><span>© 2026 · {t["foot_name"]}</span><small>{t["foot"]}</small></footer>
+  <footer><span>© 2026</span><small>{t["foot"]}</small></footer>
 </div>
 <button class="totop" type="button" aria-label="{t["top"]}">↑</button>
 <div class="lb" role="dialog" aria-modal="true" aria-label="{t["dialog"]}">

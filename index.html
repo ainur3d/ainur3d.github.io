@@ -66,7 +66,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .hero{padding-top:40px}
 .hero-top{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
 .role{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
-.hero h1{font-size:clamp(44px,6.6vw,92px)}
+.hero h1{font-size:clamp(38px,5.8vw,84px)}
+.nw{white-space:nowrap}
 .hero-side p{color:var(--soft);font-size:18px;max-width:42ch}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-flex;align-items:center;padding:15px 22px;border-radius:14px;font-weight:700;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:transform .15s var(--ease),background .15s,border-color .15s}
@@ -104,8 +105,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* sections */
 .sec{margin-top:120px}
-.sh{display:grid;grid-template-columns:auto 1fr auto;column-gap:18px;align-items:baseline;padding-top:22px;border-top:1px solid var(--line);margin-bottom:28px}
-.sh .no{font-family:Unbounded;font-size:14px;color:var(--accent)}
+.sh{display:grid;grid-template-columns:auto 1fr auto;column-gap:20px;align-items:baseline;padding-top:22px;border-top:1px solid var(--line);margin-bottom:28px}
+.sh .no{font-family:Unbounded;font-size:clamp(28px,3.4vw,46px);line-height:1.02;color:var(--accent)}
 .sh h2{font-size:clamp(28px,3.4vw,46px)}
 .sh p{grid-column:2;color:var(--muted);margin-top:10px;max-width:56ch}
 .sh .cnt{grid-column:3;grid-row:1;color:var(--muted);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
@@ -280,13 +281,13 @@ footer small{font-size:11px;opacity:.7}
 <div class="wrap" id="top">
   <header class="hero">
     <div class="hero-top">
-      <div class="e1"><div class="avail"><span></span>Свободен для новых проектов</div><div class="role">Монтаж · 3D-анимация · Моушн</div><h1>Айнур<br>Исмагилов</h1></div>
+      <div class="e1"><div class="avail"><span></span>Свободен для новых проектов</div><div class="role">Айнур Исмагилов · удалённо</div><h1>Монтаж и<br><span class=nw>3D-анимация</span></h1></div>
       <div class="hero-side e2"><p>Монтирую Reels и YouTube для экспертов, анимирую персонажей и сцены в Blender — для брендов и YouTube-каналов.</p>
         <div class="btns"><a class="btn primary" href="https://t.me/dolkg" target="_blank" rel="noopener">Написать в Telegram</a><a class="btn" href="#edit">Смотреть работы</a></div></div>
     </div>
     <div class="reelwrap e3"><button class="reel" type="button" data-src="media/reel.mp4?v=1796570027" data-title="Шоурил 2026" data-note="36 сек · смотреть со звуком" aria-label="Смотреть шоурил со звуком">
       <img src="media/reel.jpg?v=1796560775" alt="" width="1280" height="720">
-      <video src="media/reel.mp4?v=1796570027" muted loop playsinline autoplay preload="metadata"></video>
+      <video src="media/reel.mp4?v=1796570027#t=2" muted playsinline autoplay preload="metadata"></video>
       <span class="label"><span class="pl" aria-hidden="true"></span><span><b>Шоурил 2026</b><small>36 сек · смотреть со звуком</small></span></span>
     </button><button class="rp" type="button" aria-label="Пауза шоурила" aria-pressed="false"></button></div>
     <div class="stats e4"><a class="stat" href="#channels"><span class="big"><span class="n"><i>1,5</i> млн</span></span><span class="lbl">просмотров на YouTube</span></a><a class="stat" href="#channels"><span class="big"><span class="n"><i>870</i> тыс.</span></span><span class="lbl">просмотров 3D-анимации на трёх каналах</span></a><a class="stat" href="#docs"><span class="big"><span class="n"><i>683</i> тыс.</span></span><span class="lbl">просмотров документального проекта</span></a></div>
@@ -303,7 +304,7 @@ footer small{font-size:11px;opacity:.7}
     <div class="cta"><h2>Нужен монтажёр или 3D-аниматор?</h2><p>Отвечаю в течение дня. Готов сделать тестовое задание.</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">Написать в Telegram</a></div>
     <div class="links"><a href="https://t.me/dolkg" target=_blank rel=noopener>Telegram<span>@dolkg</span></a><a href="https://www.behance.net/sab39" target=_blank rel=noopener>Behance<span>5 проектов</span></a><a href="mailto:bruho2334@gmail.com">Почта<span>bruho2334@gmail.com</span></a><a href="tel:+79373506575">Телефон<span>+7 937 350-65-75</span></a></div>
   </section>
-  <footer><span>© 2026 · Айнур Исмагилов</span><small>Сайт использует Яндекс Метрику и cookies для статистики посещений</small></footer>
+  <footer><span>© 2026</span><small>Сайт использует Яндекс Метрику и cookies для статистики посещений</small></footer>
 </div>
 <button class="totop" type="button" aria-label="Наверх">↑</button>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Просмотр видео">
@@ -378,6 +379,10 @@ footer small{font-size:11px;opacity:.7}
 
   // hero reel: pause button, reduced motion, offscreen
   const hv = document.querySelector('.reel video'), rp = document.querySelector('.rp');
+  // muted preview skips the name title cards at the start and end of the reel
+  const IN = 2.0, OUT = 31.8;
+  hv.addEventListener('timeupdate', () => { if (hv.currentTime >= OUT || hv.currentTime < IN - .3) hv.currentTime = IN; });
+  hv.addEventListener('ended', () => { hv.currentTime = IN; hv.play().catch(() => {}); });
   let paused = reduce;
   const sync = () => { rp.setAttribute('aria-label', paused ? 'Запустить шоурил' : 'Пауза шоурила'); rp.setAttribute('aria-pressed', String(paused)); };
   if (paused) { hv.removeAttribute('autoplay'); hv.pause(); }

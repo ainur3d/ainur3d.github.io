@@ -64,6 +64,10 @@
 
   // hero reel: pause button, reduced motion, offscreen
   const hv = document.querySelector('.reel video'), rp = document.querySelector('.rp');
+  // muted preview skips the name title cards at the start and end of the reel
+  const IN = 2.0, OUT = 31.8;
+  hv.addEventListener('timeupdate', () => { if (hv.currentTime >= OUT || hv.currentTime < IN - .3) hv.currentTime = IN; });
+  hv.addEventListener('ended', () => { hv.currentTime = IN; hv.play().catch(() => {}); });
   let paused = reduce;
   const sync = () => { rp.setAttribute('aria-label', paused ? '__PLAY__' : '__PAUSE__'); rp.setAttribute('aria-pressed', String(paused)); };
   if (paused) { hv.removeAttribute('autoplay'); hv.pause(); }

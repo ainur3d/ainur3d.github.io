@@ -66,7 +66,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 .hero{padding-top:40px}
 .hero-top{display:grid;grid-template-columns:1.25fr 1fr;gap:48px;align-items:end;margin-bottom:32px}
 .role{color:var(--accent);font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin-bottom:18px}
-.hero h1{font-size:clamp(44px,6.6vw,92px)}
+.hero h1{font-size:clamp(38px,5.8vw,84px)}
+.nw{white-space:nowrap}
 .hero-side p{color:var(--soft);font-size:18px;max-width:42ch}
 .btns{display:flex;gap:10px;flex-wrap:wrap;margin-top:24px}
 .btn{display:inline-flex;align-items:center;padding:15px 22px;border-radius:14px;font-weight:700;border:1px solid var(--line2);background:transparent;cursor:pointer;transition:transform .15s var(--ease),background .15s,border-color .15s}
@@ -104,8 +105,8 @@ a:focus-visible,button:focus-visible{outline:2px solid var(--accent);outline-off
 
 /* sections */
 .sec{margin-top:120px}
-.sh{display:grid;grid-template-columns:auto 1fr auto;column-gap:18px;align-items:baseline;padding-top:22px;border-top:1px solid var(--line);margin-bottom:28px}
-.sh .no{font-family:Unbounded;font-size:14px;color:var(--accent)}
+.sh{display:grid;grid-template-columns:auto 1fr auto;column-gap:20px;align-items:baseline;padding-top:22px;border-top:1px solid var(--line);margin-bottom:28px}
+.sh .no{font-family:Unbounded;font-size:clamp(28px,3.4vw,46px);line-height:1.02;color:var(--accent)}
 .sh h2{font-size:clamp(28px,3.4vw,46px)}
 .sh p{grid-column:2;color:var(--muted);margin-top:10px;max-width:56ch}
 .sh .cnt{grid-column:3;grid-row:1;color:var(--muted);font-size:14px;padding:6px 12px;border:1px solid var(--line);border-radius:99px;white-space:nowrap}
@@ -280,13 +281,13 @@ footer small{font-size:11px;opacity:.7}
 <div class="wrap" id="top">
   <header class="hero">
     <div class="hero-top">
-      <div class="e1"><div class="avail"><span></span>Open to new projects</div><div class="role">Editing · 3D animation · Motion</div><h1>Ainur<br>Ismagilov</h1></div>
+      <div class="e1"><div class="avail"><span></span>Open to new projects</div><div class="role">Ainur Ismagilov · remote</div><h1>Video editing<br>&amp; 3D animation</h1></div>
       <div class="hero-side e2"><p>I edit Reels and YouTube for experts and animate characters and scenes in Blender — for brands and YouTube channels.</p>
         <div class="btns"><a class="btn primary" href="https://t.me/dolkg" target="_blank" rel="noopener">Message on Telegram</a><a class="btn" href="#edit">See the work</a></div></div>
     </div>
     <div class="reelwrap e3"><button class="reel" type="button" data-src="media/reel.mp4?v=1796570027" data-title="Showreel 2026" data-note="36 sec · watch with sound" aria-label="Watch the showreel with sound">
       <img src="media/reel.jpg?v=1796560775" alt="" width="1280" height="720">
-      <video src="media/reel.mp4?v=1796570027" muted loop playsinline autoplay preload="metadata"></video>
+      <video src="media/reel.mp4?v=1796570027#t=2" muted playsinline autoplay preload="metadata"></video>
       <span class="label"><span class="pl" aria-hidden="true"></span><span><b>Showreel 2026</b><small>36 sec · watch with sound</small></span></span>
     </button><button class="rp" type="button" aria-label="Pause showreel" aria-pressed="false"></button></div>
     <div class="stats e4"><a class="stat" href="#channels"><span class="big"><span class="n"><i>1.5</i>M</span></span><span class="lbl">views on YouTube</span></a><a class="stat" href="#channels"><span class="big"><span class="n"><i>870</i>K</span></span><span class="lbl">views of 3D animation on three channels</span></a><a class="stat" href="#docs"><span class="big"><span class="n"><i>683</i>K</span></span><span class="lbl">views of a documentary project</span></a></div>
@@ -303,7 +304,7 @@ footer small{font-size:11px;opacity:.7}
     <div class="cta"><h2>Need a video editor or 3D animator?</h2><p>I reply within a day. Happy to do a test task.</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">Message on Telegram</a></div>
     <div class="links"><a href="https://t.me/dolkg" target=_blank rel=noopener>Telegram<span>@dolkg</span></a><a href="https://www.behance.net/sab39" target=_blank rel=noopener>Behance<span>5 projects</span></a><a href="mailto:bruho2334@gmail.com">Email<span>bruho2334@gmail.com</span></a><a href="tel:+79373506575">Phone<span>+7 937 350-65-75</span></a></div>
   </section>
-  <footer><span>© 2026 · Ainur Ismagilov</span><small>This site uses Yandex Metrica and cookies for visit statistics</small></footer>
+  <footer><span>© 2026</span><small>This site uses Yandex Metrica and cookies for visit statistics</small></footer>
 </div>
 <button class="totop" type="button" aria-label="Back to top">↑</button>
 <div class="lb" role="dialog" aria-modal="true" aria-label="Video player">
@@ -378,6 +379,10 @@ footer small{font-size:11px;opacity:.7}
 
   // hero reel: pause button, reduced motion, offscreen
   const hv = document.querySelector('.reel video'), rp = document.querySelector('.rp');
+  // muted preview skips the name title cards at the start and end of the reel
+  const IN = 2.0, OUT = 31.8;
+  hv.addEventListener('timeupdate', () => { if (hv.currentTime >= OUT || hv.currentTime < IN - .3) hv.currentTime = IN; });
+  hv.addEventListener('ended', () => { hv.currentTime = IN; hv.play().catch(() => {}); });
   let paused = reduce;
   const sync = () => { rp.setAttribute('aria-label', paused ? 'Play showreel' : 'Pause showreel'); rp.setAttribute('aria-pressed', String(paused)); };
   if (paused) { hv.removeAttribute('autoplay'); hv.pause(); }
