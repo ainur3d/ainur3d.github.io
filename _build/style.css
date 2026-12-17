@@ -304,7 +304,7 @@ footer small{font-size:11px;opacity:.7}
 /* cursor label */
 .cur{position:fixed;left:0;top:0;z-index:70;width:92px;height:92px;margin:-46px 0 0 -46px;border-radius:50%;background:var(--accent);color:var(--ink);display:grid;place-items:center;font-weight:700;font-size:14px;pointer-events:none;transform:translate3d(-200px,-200px,0) scale(0);transition:transform .25s var(--ease)}
 .cur.on{transition:transform .12s linear}
-@media (hover:hover) and (pointer:fine){.card[data-src],.reel{cursor:none}.card[data-src]:hover .play{opacity:0}}
+
 
 @media (max-width:900px){
   .stage{margin:4px 8px 0;height:calc(100svh - 76px);min-height:600px;border-radius:22px}
@@ -334,3 +334,7 @@ html,body{overflow-x:clip}
 .mq-h{display:block;padding:0 4px;margin-top:40px}
 .marquee{margin-top:10px}
 @media (max-width:600px){.stage-copy h1{font-size:min(9vw,40px)}}
+
+.cap{padding-top:10px}
+.row+.row{margin-top:24px}
+.sh{margin-bottom:24px}

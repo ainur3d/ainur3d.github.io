@@ -41,49 +41,6 @@
     cards.forEach(c => vio.observe(c));
   }
 
-  // swipe rails: arrows, progress bar, mouse drag
-  document.querySelectorAll('.rail').forEach(rail => {
-    const tr = rail.querySelector('.track'), bar = rail.querySelector('.bar i');
-    const prev = rail.querySelector('.prev'), next = rail.querySelector('.next');
-    const upd = () => {
-      const max = tr.scrollWidth - tr.clientWidth;
-      rail.classList.toggle('fits', max < 4);
-      const vis = tr.clientWidth / tr.scrollWidth;
-      bar.style.width = Math.min(100, (vis + (1 - vis) * (max > 0 ? tr.scrollLeft / max : 0)) * 100) + '%';
-      prev.disabled = tr.scrollLeft < 4; next.disabled = tr.scrollLeft > max - 4;
-    };
-    const step = d => tr.scrollBy({ left: d * tr.clientWidth * .7, behavior: reduce ? 'auto' : 'smooth' });
-    prev.onclick = () => step(-1); next.onclick = () => step(1);
-    tr.addEventListener('scroll', upd, { passive: true }); addEventListener('resize', upd); upd();
-    let sx = 0, sl = 0, down = false, moved = false;
-    tr.addEventListener('pointerdown', e => { if (e.pointerType !== 'mouse') return; down = true; moved = false; sx = e.clientX; sl = tr.scrollLeft; });
-    addEventListener('pointermove', e => {
-      if (!down) return;
-      const dx = e.clientX - sx;
-      if (!moved && Math.abs(dx) > 6) { moved = true; tr.classList.add('drag'); }
-      if (moved) tr.scrollLeft = sl - dx;
-    });
-    addEventListener('pointerup', () => {
-      if (!down) return; down = false;
-      if (moved) { setTimeout(() => tr.classList.remove('drag'), 0); }
-    });
-    tr.addEventListener('click', e => { if (moved) { e.stopPropagation(); e.preventDefault(); moved = false; } }, true);
-  });
-
-  // cursor label over videos (desktop)
-  const curEl = document.querySelector('.cur');
-  if (!reduce && matchMedia('(hover:hover) and (pointer:fine)').matches) {
-    let x = -200, y = -200, on = false;
-    addEventListener('mousemove', e => {
-      x = e.clientX; y = e.clientY;
-      const t = e.target.closest && e.target.closest('.card[data-src], .stage .reel');
-      const drag = document.querySelector('.track.drag');
-      on = !!t && !drag;
-      curEl.classList.toggle('on', on);
-      curEl.style.transform = `translate3d(${x}px,${y}px,0) scale(${on ? 1 : 0})`;
-    }, { passive: true });
-  }
-
   document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.hreflang); } catch (e) {} }));
 
   // nav: border on scroll, active section, to-top
@@ -101,7 +58,7 @@
 
   // reveal on scroll
   if (!reduce && 'IntersectionObserver' in window) {
-    const els = document.querySelectorAll('.sec .row, .sec .rail, .sec .sh, .sec .nda, .about > *, .contact > *');
+    const els = document.querySelectorAll('.sec .row, .sec .sh, .sec .nda, .contact > *');
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('rv'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
     els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
   }

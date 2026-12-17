@@ -103,12 +103,12 @@ def card(i, t):
         srcset, sizes, w, h = f'{v(i+"-s.jpg")} 480w, {v(i+".jpg")} 720w', "(max-width:560px) 50vw, 320px", 720, 1280
     tag = f'<span class="tag">{t["frag"]}</span>' if frag else ""
     e = html.escape
-    return (f'<button class="card {o}" type="button" data-src="{v(i+".mp4")}" data-title="{e(title)}" data-note="{e(note)}" '
+    return (f'<button class="card {o}" type="button" data-src="{v(i+".mp4")}" data-title="{e(title)}" '
             f'aria-label="{t["watch"]}: {e(title)}">'
             f'<span class="media"><img src="{v(i+".jpg")}" srcset="{srcset}" sizes="{sizes}" width="{w}" height="{h}" alt="" loading="lazy">'
             f'<video muted loop playsinline preload="none" data-src="{v(i+".mp4")}"></video>'
-            f'{tag}<span class="dur">{dur(i)}</span><span class="play" aria-hidden="true"></span></span>'
-            f'<span class="cap"><b>{e(title)}</b><small>{e(note)}</small></span></button>')
+            f'<span class="dur">{dur(i)}</span><span class="play" aria-hidden="true"></span></span>'
+            f'<span class="cap"><b>{e(title)}</b></span></button>')
 
 def row(kind, ids, t):
     if kind == "feat":
@@ -130,9 +130,9 @@ def page(t):
     for n, (sid, rh, eh, rl, el, rows) in enumerate(SECTIONS, 1):
         cnt = sum(len(r[1]) for r in rows)
         body = "".join(row(k, ids, t) for k, ids in rows)
-        secs.append(f'<section class="sec" id="{sid}">{sec_head(n, rh if ru else eh, rl if ru else el, t["works_n"](cnt))}{body}</section>')
+        secs.append(f'<section class="sec" id="{sid}">{sec_head(n, rh if ru else eh, "", "")}{body}</section>')
     n = len(SECTIONS)
-    docs = (f'<section class="sec" id="docs">{sec_head(n+1, t["docs_h"], t["docs_lead"], "")}'
+    docs = (f'<section class="sec" id="docs">{sec_head(n+1, t["docs_h"], "", "")}'
             f'<div class="nda"><img src="{v("docs_bg.jpg")}" width="1280" height="400" alt="" loading="lazy">'
             f'<div class="nda-in"><div class="big">{t["docs_stat"]} <small>{t["docs_unit"]}</small></div><p>{t["docs_p"]}</p></div></div></section>')
     ch_cards = []
@@ -142,7 +142,7 @@ def page(t):
         ch_cards.append(f'<a class="card {o} chan" href="{url}" target="_blank" rel="noopener" aria-label="{t["ch_aria"].format(name)}">'
                         f'<span class="media"><img src="{v(img+".jpg")}" width="{w}" height="{h}" alt="" loading="lazy"><span class="yt" aria-hidden="true"></span></span>'
                         f'<span class="cap"><span class="big">{stat} <small>{t["ch_unit"]}</small></span><b>{name}</b><small>{rsub if ru else esub}</small></span></a>')
-    chans = f'<section class="sec" id="channels">{sec_head(n+2, t["ch_h"], t["ch_lead"], "")}<div class="row chans">{"".join(ch_cards)}</div></section>'
+    chans = f'<section class="sec" id="channels">{sec_head(n+2, t["ch_h"], "", "")}<div class="row chans">{"".join(ch_cards)}</div></section>'
 
     nav = "".join(f'<li><a href="#{a}">{b}</a></li>' for a, b in t["nav"])
     stats = "".join(f'<a class="stat" href="#{h}"><span class="big">{a}</span><span class="lbl">{b}</span></a>' for a, b, h in t["stats"])
@@ -171,7 +171,6 @@ def page(t):
 <style>{CSS}</style>
 </head>
 <body>
-<div class="cur" aria-hidden="true">{t["watch"]}</div>
 <a class="skip" href="#edit">{t["see"]}</a>
 <nav class="nav"><div class="wrap navin">
   <a class="logo" href="#top">{"Айнур" if ru else "Ainur"}<i>.</i>3D</a>
@@ -204,10 +203,6 @@ def page(t):
   {"".join(secs)}
   {docs}
   {chans}
-  <section class="sec about" id="services">{sec_head(n+3, t["svc_h"], "", "")}
-    <div class="svcs">{svc}</div>
-    <div class="side2"><div class="steps"><h3>{t["steps_h"]}</h3><ol>{steps}</ol></div><div class="tools"><h3>{t["tools_h"]}</h3><ul>{tools}</ul></div></div>
-  </section>
   <section class="contact" id="contact">
     <div class="cta"><h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a></div>
     <div class="links">{links}</div>
