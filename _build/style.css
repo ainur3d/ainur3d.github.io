@@ -341,3 +341,8 @@ html,body{overflow-x:clip}
 .avail{color:var(--accent);font-weight:700}
 .logo{font-size:15px;letter-spacing:-.01em}
 .stage .reel{cursor:pointer}
+.ab{display:grid;grid-template-columns:1.1fr 1fr;gap:48px;align-items:start}
+.ab-big{font-family:Unbounded;font-weight:700;font-size:clamp(24px,2.6vw,36px);line-height:1.15;letter-spacing:-.02em}
+.ab-txt{display:grid;gap:16px;color:var(--soft);font-size:17px;max-width:52ch}
+.ab-tools{color:var(--muted);font-size:14px;padding-top:16px;border-top:1px solid var(--line)}
+@media (max-width:900px){.ab{grid-template-columns:1fr;gap:24px}}

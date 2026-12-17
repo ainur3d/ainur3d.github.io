@@ -30,7 +30,7 @@ L = {
   lang="ru", file="index.html", other="en.html", other_lang="en", other_btn="EN", other_label="English version",
   title="Айнур Исмагилов — монтаж и 3D-анимация",
   desc="Портфолио: монтаж говорящей головы, 3D-анимация в Blender и моушн-реклама. Шоурил и работы для экспертов, брендов и YouTube.",
-  nav=[("edit", "Монтаж"), ("anim", "3D"), ("ads", "Реклама"), ("channels", "YouTube"), ("contact", "Контакты")],
+  nav=[("edit", "Монтаж"), ("anim", "3D"), ("ads", "Реклама"), ("channels", "YouTube"), ("about", "Обо мне"), ("contact", "Контакты")],
   write="Написать", role="Айнур Исмагилов · удалённо", name="Монтаж и<br><span class=nw>3D-анимация</span>",
   lead="Монтирую Reels и YouTube для экспертов, анимирую персонажей и сцены в Blender — для брендов и YouTube-каналов.",
   tg="Написать в Telegram", see="Смотреть работы",
@@ -52,6 +52,11 @@ L = {
                          ("3D и анимация", ["Персонажная анимация", "Сцены и эпизоды в Blender", "Ролики для каналов на потоке"]),
                          ("Моушн и реклама", ["Рекламные ролики", "Инфографика", "Продуктовые ролики"])],
   tools_h="Инструменты",
+  about_h="Обо мне",
+  about_big="Делаю ролики целиком — от раскадровки до монтажа и звука.",
+  about_p=["Мне 24, живу в Уфе. Больше года занимаюсь 3D-анимацией, моушн-графикой и монтажом: реклама, YouTube, Shorts и Reels.",
+           "По образованию инженер информационных систем, раньше работал разработчиком. Поэтому быстро осваиваю новые программы и спокойно работаю с правками и сроками."],
+  about_tools="Blender · After Effects · DaVinci Resolve · CapCut",
   cta_h="Нужен монтажёр или 3D-аниматор?", cta_p="Отвечаю в течение дня. Готов сделать тестовое задание.",
   links=[("https://t.me/dolkg", "Telegram", "@dolkg"), ("https://www.behance.net/sab39", "Behance", "5 проектов"),
          ("mailto:bruho2334@gmail.com", "Почта", "bruho2334@gmail.com"), ("tel:+79373506575", "Телефон", "+7 937 350-65-75")],
@@ -62,7 +67,7 @@ L = {
   lang="en", file="en.html", other="index.html", other_lang="ru", other_btn="RU", other_label="Русская версия",
   title="Ainur Ismagilov — video editing & 3D animation",
   desc="Portfolio: talking-head editing, 3D animation in Blender and motion ads. Showreel and work for experts, brands and YouTube.",
-  nav=[("edit", "Editing"), ("anim", "3D"), ("ads", "Ads"), ("channels", "YouTube"), ("contact", "Contact")],
+  nav=[("edit", "Editing"), ("anim", "3D"), ("ads", "Ads"), ("channels", "YouTube"), ("about", "About"), ("contact", "Contact")],
   write="Contact", role="Ainur Ismagilov · remote", name="Video editing<br>&amp; 3D animation",
   lead="I edit Reels and YouTube for experts and animate characters and scenes in Blender — for brands and YouTube channels.",
   tg="Message on Telegram", see="See the work",
@@ -84,6 +89,11 @@ L = {
                          ("3D & animation", ["Character animation", "Scenes and episodes in Blender", "Videos for channels at volume"]),
                          ("Motion & ads", ["Ad spots", "Infographics", "Product videos"])],
   tools_h="Tools",
+  about_h="About",
+  about_big="I make videos end to end — from storyboard to edit and sound.",
+  about_p=["I’m 24 and based in Ufa, Russia. For over a year I’ve been doing 3D animation, motion graphics and editing: ads, YouTube, Shorts and Reels.",
+           "I trained as an information-systems engineer and used to work as a developer, so I pick up new tools fast and stay calm with revisions and deadlines."],
+  about_tools="Blender · After Effects · DaVinci Resolve · CapCut",
   cta_h="Need a video editor or 3D animator?", cta_p="I reply within a day. Happy to do a test task.",
   links=[("https://t.me/dolkg", "Telegram", "@dolkg"), ("https://www.behance.net/sab39", "Behance", "5 projects"),
          ("mailto:bruho2334@gmail.com", "Email", "bruho2334@gmail.com"), ("tel:+79373506575", "Phone", "+7 937 350-65-75")],
@@ -199,6 +209,9 @@ def page(t):
   {"".join(secs)}
   {docs}
   {chans}
+  <section class="sec about2" id="about">{sec_head(n+3, t["about_h"], "", "")}
+    <div class="ab"><p class="ab-big">{t["about_big"]}</p><div class="ab-txt">{"".join(f"<p>{x}</p>" for x in t["about_p"])}<p class="ab-tools">{t["about_tools"]}</p></div></div>
+  </section>
   <section class="contact" id="contact">
     <div class="cta"><h2>{t["cta_h"]}</h2><p>{t["cta_p"]}</p><a class="btn dark" href="https://t.me/dolkg" target="_blank" rel="noopener">{t["tg"]}</a></div>
     <div class="links">{links}</div>
