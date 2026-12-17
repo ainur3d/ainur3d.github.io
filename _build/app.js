@@ -1,0 +1,73 @@
+(() => {
+  document.documentElement.classList.add('js');
+  const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  // lightbox with prev / next through every video card
+  const lb = document.querySelector('.lb'), lbv = lb.querySelector('video');
+  const lbt = lb.querySelector('figcaption b'), lbn = lb.querySelector('figcaption small');
+  const items = [...document.querySelectorAll('button[data-src]')];
+  let cur = -1, lastFocus = null;
+  const show = i => {
+    cur = (i + items.length) % items.length;
+    const el = items[cur];
+    lbv.src = el.dataset.src; lbt.textContent = el.dataset.title || ''; lbn.textContent = el.dataset.note || '';
+    lbv.muted = false; lbv.play().catch(() => {});
+  };
+  const open = el => { lastFocus = el; lb.classList.add('open'); document.body.style.overflow = 'hidden'; show(items.indexOf(el)); lb.querySelector('.x').focus(); };
+  const close = () => { lb.classList.remove('open'); document.body.style.overflow = ''; lbv.pause(); lbv.removeAttribute('src'); lbv.load(); lastFocus && lastFocus.focus(); };
+  items.forEach(el => el.addEventListener('click', () => open(el)));
+  lb.querySelector('.x').onclick = close;
+  lb.querySelector('.pv').onclick = () => show(cur - 1);
+  lb.querySelector('.nx').onclick = () => show(cur + 1);
+  lb.addEventListener('click', e => { if (e.target === lb) close(); });
+  document.addEventListener('keydown', e => {
+    if (!lb.classList.contains('open')) return;
+    if (e.key === 'Escape') close();
+    if (e.key === 'ArrowLeft') show(cur - 1);
+    if (e.key === 'ArrowRight') show(cur + 1);
+  });
+
+  // hover preview on desktop, restart on each hover
+  if (matchMedia('(hover:hover) and (pointer:fine)').matches) {
+    document.querySelectorAll('.card[data-src]').forEach(card => {
+      const v = card.querySelector('video');
+      card.addEventListener('mouseenter', () => {
+        if (!v.src) v.src = v.dataset.src;
+        v.currentTime = 0;
+        v.play().then(() => card.classList.add('playing')).catch(() => {});
+      });
+      card.addEventListener('mouseleave', () => { v.pause(); card.classList.remove('playing'); });
+    });
+  }
+
+  document.querySelectorAll('.lang').forEach(a => a.addEventListener('click', () => { try { localStorage.setItem('lang', a.hreflang); } catch (e) {} }));
+
+  // nav: border on scroll, active section, to-top
+  const nav = document.querySelector('.nav'), tt = document.querySelector('.totop');
+  addEventListener('scroll', () => { nav.classList.toggle('scrolled', scrollY > 8); tt.classList.toggle('show', scrollY > 700); }, { passive: true });
+  tt.addEventListener('click', () => scrollTo({ top: 0, behavior: reduce ? 'auto' : 'smooth' }));
+  const links = new Map([...document.querySelectorAll('.nav ul a')].map(a => [a.getAttribute('href').slice(1), a]));
+  const secs = [...document.querySelectorAll('section[id]')];
+  const spy = () => {
+    let id = null;
+    for (const s of secs) if (s.getBoundingClientRect().top < innerHeight * .45) id = s.dataset.nav || s.id;
+    links.forEach((a, k) => a.classList.toggle('on', k === id));
+  };
+  addEventListener('scroll', spy, { passive: true }); spy();
+
+  // reveal on scroll
+  if (!reduce && 'IntersectionObserver' in window) {
+    const els = document.querySelectorAll('.sec .row, .sec .sh, .sec .nda, .about > *, .contact > *');
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.remove('rv'); io.unobserve(e.target); } }), { rootMargin: '0px 0px -8% 0px' });
+    els.forEach(el => { if (el.getBoundingClientRect().top > innerHeight) { el.classList.add('rv'); io.observe(el); } });
+  }
+
+  // hero reel: pause button, reduced motion, offscreen
+  const hv = document.querySelector('.reel video'), rp = document.querySelector('.rp');
+  let paused = reduce;
+  const sync = () => { rp.setAttribute('aria-label', paused ? '__PLAY__' : '__PAUSE__'); rp.setAttribute('aria-pressed', String(paused)); };
+  if (paused) { hv.removeAttribute('autoplay'); hv.pause(); }
+  sync();
+  rp.addEventListener('click', e => { e.stopPropagation(); paused = !paused; paused ? hv.pause() : hv.play().catch(() => {}); sync(); });
+  new IntersectionObserver(([e]) => { (e.isIntersecting && !paused) ? hv.play().catch(() => {}) : hv.pause(); }).observe(hv);
+})();
